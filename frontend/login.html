@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+  <div class="auth-card">
+    <h2>تسجيل الدخول</h2>
+    <p class="muted">استخدم بريدك الإلكتروني المؤسسي الذي زودتك به الإدارة.</p>
+    <form id="loginForm">
+      <label>البريد الإلكتروني
+        <input type="email" id="email" required autocomplete="email" />
+      </label>
+      <label>كلمة المرور
+        <input type="password" id="password" required autocomplete="current-password" />
+      </label>
+      <button class="btn primary" type="submit">دخول</button>
+      <div id="error" class="error"></div>
+    </form>
+  </div>
+  <script src="{% static 'js/login.js' %}"></script>
+</body>
+</html>

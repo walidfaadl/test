@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدردشة</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div>
+          <strong id="meName">…</strong>
+          <small id="meEmail" class="muted"></small>
+        </div>
+        <button id="logoutBtn" class="btn small">خروج</button>
+      </header>
+      <div class="sidebar-actions">
+        <button id="newDirectBtn" class="btn small">محادثة جديدة</button>
+        <button id="newGroupBtn" class="btn small">مجموعة</button>
+      </div>
+      <ul id="conversations" class="conversations"></ul>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <h3 id="convTitle">اختر محادثة للبدء</h3>
+        <span id="typingIndicator" class="muted"></span>
+      </header>
+      <div id="messages" class="messages"></div>
+      <footer class="composer">
+        <button id="attachBtn" class="btn small" title="إرفاق ملف">📎</button>
+        <button id="recordBtn" class="btn small" title="تسجيل صوتي">🎤</button>
+        <input id="messageInput" type="text" placeholder="اكتب رسالة…" disabled />
+        <button id="sendBtn" class="btn primary" disabled>إرسال</button>
+        <input id="fileInput" type="file" accept="image/*,audio/*,video/*,application/pdf" hidden />
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="userPickerDialog">
+    <form method="dialog">
+      <h3 id="pickerTitle">اختيار مستخدم</h3>
+      <input id="userSearch" type="search" placeholder="ابحث…" />
+      <ul id="userList" class="user-picker"></ul>
+      <div id="groupTitleRow" style="display:none;">
+        <label>عنوان المجموعة
+          <input id="groupTitle" type="text" />
+        </label>
+      </div>
+      <menu>
+        <button value="cancel">إلغاء</button>
+        <button id="pickerConfirm" value="confirm" class="btn primary">تأكيد</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="{% static 'js/chat.js' %}"></script>
+</body>
+</html>
