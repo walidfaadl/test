@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وقائع غزة — أرشيف يومي</title>
+<meta name="description" content="أرشيف توثيقي للوقائع الميدانية في غزة، يوماً بيوم، من منشورات شبكة قدس الإخبارية على تيليجرام.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ece0;        /* ورق دافئ فاتح */
+  --paper-2:#ece3d4;
+  --card:#fbf7ef;
+  --ink:#1c1815;          /* حبر شبه أسود */
+  --ink-soft:#4a423a;
+  --ink-faint:#8a7e70;
+  --line:#d8cdb9;
+  --line-soft:#e7ddcb;
+  --blood:#8c2f24;        /* لون دم مكتوم */
+  --blood-soft:#b9554a;
+  --blood-bg:#f4e3df;
+  --shadow:0 1px 2px rgba(40,30,20,.06),0 2px 8px rgba(40,30,20,.04);
+  --mono:'IBM Plex Mono',monospace;
+  --serif:'Amiri',serif;
+  --sans:'IBM Plex Sans Arabic',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 20% 0,rgba(140,47,36,.025),transparent 60%);
+}
+a{color:inherit}
+.mono{font-family:var(--mono);font-feature-settings:"tnum"}
+
+/* ───────── الترويسة العامة ───────── */
+header.top{
+  border-bottom:2px solid var(--ink);
+  background:linear-gradient(180deg,var(--paper-2),var(--paper));
+}
+.top-inner{max-width:1080px;margin:0 auto;padding:26px 20px 18px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand h1{
+  font-family:var(--serif);font-weight:700;font-size:34px;margin:0;
+  letter-spacing:.2px;color:var(--ink)
+}
+.brand .src{color:var(--ink-faint);font-size:14px}
+.brand .src b{color:var(--blood);font-weight:600}
+.tagline{color:var(--ink-soft);font-size:15px;margin:8px 0 0;max-width:680px}
+
+/* الإحصاءات */
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px}
+.stat{display:flex;flex-direction:column;line-height:1.25}
+.stat .n{font-family:var(--mono);font-weight:500;font-size:22px;color:var(--ink)}
+.stat .l{font-size:12.5px;color:var(--ink-faint)}
+.stat.range .n{font-size:15px;padding-top:5px}
+
+/* ───────── أدوات التحكم ───────── */
+.controls{
+  position:sticky;top:0;z-index:30;
+  background:rgba(243,236,224,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.controls-inner{max-width:1080px;margin:0 auto;padding:10px 20px;
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:220px}
+.search-wrap input{
+  width:100%;font-family:var(--sans);font-size:14.5px;
+  padding:9px 36px 9px 12px;border:1px solid var(--line);border-radius:7px;
+  background:var(--card);color:var(--ink)
+}
+.search-wrap input:focus{outline:none;border-color:var(--blood-soft);box-shadow:0 0 0 3px var(--blood-bg)}
+.search-wrap .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-faint);font-size:14px}
+.segmented{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--card)}
+.segmented button{
+  font-family:var(--sans);font-size:13.5px;border:none;background:transparent;
+  padding:8px 13px;cursor:pointer;color:var(--ink-soft);white-space:nowrap
+}
+.segmented button + button{border-right:1px solid var(--line)}
+.segmented button.on{background:var(--ink);color:var(--paper)}
+.toggle{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:13.5px;color:var(--ink-soft)}
+.toggle input{display:none}
+.switch{width:38px;height:21px;border-radius:11px;background:var(--line);position:relative;transition:.18s;flex:none}
+.switch::after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;top:2px;right:2px;transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.toggle input:checked + .switch{background:var(--blood)}
+.toggle input:checked + .switch::after{right:19px}
+.btn-archive{
+  font-family:var(--sans);font-size:13px;border:1px dashed var(--blood-soft);
+  color:var(--blood);background:var(--blood-bg);border-radius:7px;
+  padding:8px 12px;cursor:pointer;white-space:nowrap
+}
+.btn-archive:hover{background:#efd8d3}
+.btn-archive:disabled{opacity:.55;cursor:default}
+
+/* شريط الأشهر */
+.months{
+  max-width:1080px;margin:0 auto;padding:12px 20px 4px;
+  display:flex;gap:7px;flex-wrap:wrap
+}
+.month-chip{
+  font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-soft);border-radius:6px;
+  padding:5px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.3;min-width:62px
+}
+.month-chip small{font-family:var(--sans);font-size:10.5px;color:var(--ink-faint)}
+.month-chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.month-chip.on small{color:#d8cdb9}
+.month-chip:hover:not(.on){border-color:var(--blood-soft)}
+
+/* ───────── المحتوى ───────── */
+main{max-width:1080px;margin:0 auto;padding:8px 20px 80px}
+.notice{color:var(--ink-faint);font-size:14px;padding:30px 4px;text-align:center}
+
+/* ترويسة اليوم */
+.day{margin-top:30px}
+.day-head{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:4px;
+  position:sticky;top:53px;background:var(--paper);z-index:10
+}
+.day-head .daynum{
+  font-family:var(--mono);font-size:12px;color:var(--paper);background:var(--blood);
+  padding:2px 8px;border-radius:4px;font-weight:500;align-self:center
+}
+.day-head .gname{font-family:var(--serif);font-size:23px;font-weight:700}
+.day-head .greg{font-family:var(--mono);font-size:13px;color:var(--ink-faint)}
+.day-head .cnt{margin-right:auto;font-size:12.5px;color:var(--ink-faint)}
+
+/* الواقعة */
+.event{
+  display:grid;grid-template-columns:64px 1fr;gap:14px;
+  padding:14px 0;border-bottom:1px solid var(--line-soft)
+}
+.event .time{font-family:var(--mono);font-size:13px;color:var(--ink-faint);padding-top:2px;text-align:left}
+.event.top .time::after{content:"★";display:block;color:var(--blood);font-size:13px;margin-top:3px}
+.event .body{min-width:0}
+.event.top{background:linear-gradient(90deg,var(--blood-bg),transparent 70%);border-radius:8px;padding:14px 12px;margin:0 -12px;border-bottom:1px solid var(--line-soft)}
+.txt{white-space:pre-wrap;word-wrap:break-word;font-size:15.5px;line-height:1.85;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:9px 14px;align-items:center;margin-top:9px;font-size:12.5px;color:var(--ink-faint)}
+.badge{font-size:11.5px;padding:2px 8px;border-radius:4px;font-weight:600;font-family:var(--sans)}
+.badge.e{background:var(--blood);color:var(--paper)}
+.badge.o{background:var(--line);color:var(--ink-soft)}
+.badge.top{background:transparent;border:1px solid var(--blood);color:var(--blood)}
+.md{padding:2px 7px;border:1px solid var(--line);border-radius:4px;color:var(--ink-soft)}
+.metric{font-family:var(--mono);display:inline-flex;gap:4px;align-items:center}
+.metric .k{font-family:var(--sans);color:var(--ink-faint)}
+.src-link{margin-right:auto;color:var(--blood);text-decoration:none;font-size:12.5px;border-bottom:1px solid transparent}
+.src-link:hover{border-bottom-color:var(--blood)}
+.dup-btn{
+  font-family:var(--sans);font-size:12px;background:var(--blood-bg);color:var(--blood);
+  border:1px solid var(--blood-soft);border-radius:5px;padding:3px 9px;cursor:pointer;margin-top:8px
+}
+.dup-btn:hover{background:#efd8d3}
+.dup-list{margin-top:10px;border-right:2px solid var(--line);padding-right:12px;display:none}
+.dup-list.open{display:block}
+.dup-item{padding:8px 0;border-bottom:1px dashed var(--line-soft)}
+.dup-item:last-child{border-bottom:none}
+.dup-item .txt{font-size:14px;color:var(--ink-soft)}
+.dup-item .meta{margin-top:5px}
+mark{background:#f3d9a0;color:inherit;padding:0 1px;border-radius:2px}
+
+/* مؤشر التقدّم */
+.progress{position:fixed;inset:0;background:rgba(243,236,224,.85);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;z-index:80}
+.progress.show{display:flex}
+.progress .box{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:26px 34px;text-align:center;box-shadow:var(--shadow);min-width:260px}
+.progress .box .lbl{font-size:15px;margin-bottom:14px;color:var(--ink)}
+.bar{height:8px;background:var(--line-soft);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blood);width:0;transition:.2s}
+.progress .pct{font-family:var(--mono);font-size:13px;color:var(--ink-faint);margin-top:9px}
+
+footer{border-top:1px solid var(--line);color:var(--ink-faint);font-size:12.5px}
+.footer-inner{max-width:1080px;margin:0 auto;padding:22px 20px;line-height:1.9}
+.footer-inner b{color:var(--blood)}
+
+.spin{display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--blood);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ───────── الجوال ───────── */
+@media(max-width:680px){
+  body{font-size:15px}
+  .brand h1{font-size:27px}
+  .stats{gap:16px}
+  .controls-inner{padding:9px 14px}
+  .months{
+    flex-wrap:nowrap;overflow-x:auto;padding:10px 14px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:thin
+  }
+  .month-chip{flex:none}
+  main{padding:8px 14px 70px}
+  .top-inner{padding:20px 14px 14px}
+  .event{grid-template-columns:50px 1fr;gap:10px}
+  .event.top{margin:0 -8px;padding:12px 8px}
+  .day-head{top:49px}
+  .day-head .gname{font-size:20px}
+  .segmented button{padding:7px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <h1>وقائع غزة — أرشيف يومي</h1>
+      <span class="src">من منشورات <b id="chName">شبكة قدس الإخبارية</b> · <span class="mono" id="chUser">@QudsN</span></span>
+    </div>
+    <p class="tagline">توثيقٌ للوقائع الميدانية في قطاع غزة، يوماً بيوم، اعتماداً على أرشيف القناة على تيليجرام. كل واقعة موصولةٌ بمصدرها الأصلي.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <span class="ico">⌕</span>
+      <input id="search" type="search" placeholder="بحث في المعروض…" autocomplete="off">
+    </div>
+    <div class="segmented" id="catFilter">
+      <button data-cat="all" class="on">الكل</button>
+      <button data-cat="e">وقائع ميدانية</button>
+      <button data-cat="o">أخرى</button>
+    </div>
+    <label class="toggle">
+      <input type="checkbox" id="dedupToggle" checked>
+      <span class="switch"></span>
+      <span>إخفاء التكرار</span>
+    </label>
+    <button class="btn-archive" id="archiveBtn">بحث في كامل الأرشيف</button>
+  </div>
+</div>
+
+<nav class="months" id="months"></nav>
+
+<main id="main">
+  <div class="notice"><span class="spin"></span> جارٍ تحميل الأرشيف…</div>
+</main>
+
+<div class="progress" id="progress">
+  <div class="box">
+    <div class="lbl" id="progLbl">جارٍ تحميل كامل الأرشيف…</div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div class="pct" id="progPct">0%</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    أرشيفٌ توثيقي مبنيٌّ على منشورات <b>شبكة قدس الإخبارية</b> (<span class="mono">@QudsN</span>) على تيليجرام.
+    الوقائع مرتّبة زمنياً، والتقارير شبه‑المتطابقة مدموجةٌ في تقرير ممثِّل واحد مع كشف المكرّرات عند الطلب.
+    كل واقعة موصولةٌ برابط منشورها الأصلي. <span id="footRange"></span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const DATA = "data/";
+const WAR_START = Date.UTC(2023,9,7); // 2023-10-07
+const AR_DAYS = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+const state = {
+  manifest:null,
+  cache:new Map(),     // month -> records[]
+  current:null,        // current month key
+  cat:"all",
+  dedup:true,
+  query:"",
+  archive:false,       // عرض كامل الأرشيف
+};
+
+const $ = s=>document.querySelector(s);
+const elMain=$("#main"), elMonths=$("#months"), elStats=$("#stats");
+
+function fmtNum(n){ return (n||0).toLocaleString("en-US"); }
+function dayNumber(dt){ // dt = "YYYY-MM-DD"
+  const [y,m,d]=dt.split("-").map(Number);
+  return Math.floor((Date.UTC(y,m-1,d)-WAR_START)/864e5)+1;
+}
+function gregLabel(dt){
+  const [y,m,d]=dt.split("-").map(Number);
+  const wd=AR_DAYS[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
+  return {wd, full:`${d} ${AR_MONTHS[m-1]} ${y}`};
+}
+function monthLabel(mk){
+  const [y,m]=mk.split("-").map(Number);
+  return {ar:AR_MONTHS[m-1], y};
+}
+function esc(s){ return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function highlight(s,q){
+  s=esc(s);
+  if(!q) return s;
+  try{
+    const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+    return s.replace(re,"<mark>$1</mark>");
+  }catch(e){ return s; }
+}
+
+async function loadManifest(){
+  const r=await fetch(DATA+"manifest.json");
+  if(!r.ok) throw new Error("manifest");
+  state.manifest=await r.json();
+  renderHeader();
+  renderMonths();
+  const first=state.manifest.months[0].month;
+  selectMonth(first);
+}
+
+function renderHeader(){
+  const m=state.manifest;
+  $("#chName").textContent=m.channel;
+  $("#chUser").textContent="@"+m.username;
+  const cards=[
+    [fmtNum(m.total),"سجل توثيقي"],
+    [fmtNum(m.reps),"حدث فريد"],
+    [fmtNum(m.events),"واقعة ميدانية"],
+    [fmtNum(m.days),"يوم متّصل"],
+  ];
+  elStats.innerHTML=cards.map(c=>`<div class="stat"><span class="n mono">${c[0]}</span><span class="l">${c[1]}</span></div>`).join("")
+    +`<div class="stat range"><span class="n">${m.start} ← ${m.end}</span><span class="l">مدى الأرشيف</span></div>`;
+  $("#footRange").textContent=`المدى: ${m.start} حتى ${m.end}.`;
+}
+
+function renderMonths(){
+  elMonths.innerHTML=state.manifest.months.map(mo=>{
+    const L=monthLabel(mo.month);
+    return `<button class="month-chip" data-m="${mo.month}">
+      <span>${L.ar} ${L.y}</span><small>${fmtNum(mo.count)} سجل</small></button>`;
+  }).join("");
+  elMonths.querySelectorAll(".month-chip").forEach(b=>{
+    b.onclick=()=>{ if(state.archive) exitArchive(); selectMonth(b.dataset.m); };
+  });
+}
+function markActiveMonth(mk){
+  elMonths.querySelectorAll(".month-chip").forEach(b=>b.classList.toggle("on",b.dataset.m===mk));
+}
+
+async function getMonth(mk){
+  if(state.cache.has(mk)) return state.cache.get(mk);
+  const r=await fetch(DATA+mk+".json");
+  if(!r.ok) throw new Error(mk);
+  const data=await r.json();
+  state.cache.set(mk,data);
+  return data;
+}
+
+async function selectMonth(mk){
+  state.current=mk; state.archive=false;
+  markActiveMonth(mk);
+  elMain.innerHTML=`<div class="notice"><span class="spin"></span> جارٍ تحميل ${monthLabel(mk).ar} ${monthLabel(mk).y}…</div>`;
+  try{
+    const data=await getMonth(mk);
+    render(data);
+  }catch(e){
+    elMain.innerHTML=`<div class="notice">تعذّر تحميل بيانات هذا الشهر.</div>`;
+  }
+}
+
+/* تجميع السجلات في أيام مع تطبيق الفلاتر */
+function buildView(records){
+  const q=state.query.trim();
+  const days=new Map();
+  for(const r of records){
+    if(state.cat!=="all" && r.c!==state.cat) continue;
+    if(state.dedup && r.rep!==1) continue;       // أظهر الممثلين فقط
+    if(q && !(r.tx||"").includes(q)) continue;
+    if(!days.has(r.dt)) days.set(r.dt,[]);
+    days.get(r.dt).push(r);
+  }
+  return days;
+}
+
+/* للوصول لأعضاء عنقود معيّن داخل الشهر الحالي (أو كامل الأرشيف) */
+function clusterMembers(records,cl,repId){
+  return records.filter(r=>r.cl===cl && r.rep!==1);
+}
+
+function metricsHtml(r){
+  const bits=[];
+  bits.push(`<span class="badge ${r.c}">${r.c==="e"?"واقعة":"أخرى"}</span>`);
+  if(r.top) bits.push(`<span class="badge top">★ أبرز اليوم</span>`);
+  if(r.md) bits.push(`<span class="md">${esc(r.md)}</span>`);
+  if(r.v) bits.push(`<span class="metric"><span class="k">مشاهدات</span> ${fmtNum(r.v)}</span>`);
+  if(r.f) bits.push(`<span class="metric"><span class="k">توجيه</span> ${fmtNum(r.f)}</span>`);
+  if(r.rx) bits.push(`<span class="metric"><span class="k">تفاعلات</span> ${fmtNum(r.rx)}</span>`);
+  const user=state.manifest.username;
+  bits.push(`<a class="src-link" href="https://t.me/${user}/${r.id}" target="_blank" rel="noopener">المصدر ↗</a>`);
+  return bits.join("");
+}
+
+function eventHtml(r,records){
+  const q=state.query.trim();
+  let dupBtn="";
+  if(state.dedup && r.dup>1){
+    const n=r.dup-1;
+    dupBtn=`<button class="dup-btn" data-cl="${r.cl}">+${fmtNum(n)} تقرير مكرّر</button>
+            <div class="dup-list" data-cl="${r.cl}"></div>`;
+  }
+  return `<div class="event ${r.top?'top':''}" data-id="${r.id}">
+    <div class="time mono">${esc(r.tm||"")}</div>
+    <div class="body">
+      <div class="txt">${highlight(r.tx,q)}</div>
+      <div class="meta">${metricsHtml(r)}</div>
+      ${dupBtn}
+    </div>
+  </div>`;
+}
+
+function dupItemHtml(r){
+  const user=state.manifest.username;
+  return `<div class="dup-item">
+    <div class="txt">${highlight(r.tx,state.query.trim())}</div>
+    <div class="meta">
+      <span class="mono" style="color:var(--ink-faint)">${esc(r.tm||"")}</span>
+      ${r.md?`<span class="md">${esc(r.md)}</span>`:""}
+      ${r.v?`<span class="metric"><span class="k">مشاهدات</span> ${fmtNum(r.v)}</span>`:""}
+      <a class="src-link" href="https://t.me/${user}/${r.id}" target="_blank" rel="noopener">المصدر ↗</a>
+    </div>
+  </div>`;
+}
+
+function render(records){
+  const days=buildView(records);
+  if(days.size===0){
+    elMain.innerHTML=`<div class="notice">لا نتائج مطابقة للفلاتر الحالية.</div>`;
+    return;
+  }
+  const sortedDays=[...days.keys()].sort();
+  let html="";
+  for(const dt of sortedDays){
+    const evs=days.get(dt).slice().sort((a,b)=>(a.tm||"").localeCompare(b.tm||""));
+    const dn=dayNumber(dt), g=gregLabel(dt);
+    html+=`<section class="day">
+      <div class="day-head">
+        <span class="daynum mono">يوم ${dn}</span>
+        <span class="gname">${g.wd}</span>
+        <span class="greg mono">${g.full}</span>
+        <span class="cnt">${fmtNum(evs.length)} ${state.dedup?"حدث":"منشور"}</span>
+      </div>
+      ${evs.map(r=>eventHtml(r,records)).join("")}
+    </section>`;
+  }
+  elMain.innerHTML=html;
+  wireDupButtons(records);
+}
+
+function wireDupButtons(records){
+  elMain.querySelectorAll(".dup-btn").forEach(btn=>{
+    btn.onclick=()=>{
+      const cl=Number(btn.dataset.cl);
+      const list=elMain.querySelector(`.dup-list[data-cl="${cl}"]`);
+      if(list.classList.contains("open")){
+        list.classList.remove("open"); return;
+      }
+      if(!list.dataset.filled){
+        const members=clusterMembers(records,cl);
+        list.innerHTML=members.map(dupItemHtml).join("")||`<div class="notice" style="padding:8px">—</div>`;
+        list.dataset.filled="1";
+      }
+      list.classList.add("open");
+    };
+  });
+}
+
+/* ───────── الفلاتر والبحث ───────── */
+function currentRecords(){
+  if(state.archive){
+    // ادمج كل الأشهر المخزّنة
+    let all=[];
+    for(const mo of state.manifest.months){
+      if(state.cache.has(mo.month)) all=all.concat(state.cache.get(mo.month));
+    }
+    return all;
+  }
+  return state.cache.get(state.current)||[];
+}
+function rerender(){ render(currentRecords()); }
+
+$("#catFilter").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  state.cat=b.dataset.cat;
+  $("#catFilter").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+  rerender();
+});
+$("#dedupToggle").addEventListener("change",e=>{ state.dedup=e.target.checked; rerender(); });
+
+let searchTimer=null;
+$("#search").addEventListener("input",e=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{ state.query=e.target.value; rerender(); },180);
+});
+
+/* ───────── بحث كامل الأرشيف ───────── */
+const prog=$("#progress"), progBar=$("#progBar"), progPct=$("#progPct"), progLbl=$("#progLbl");
+async function loadAll(){
+  const months=state.manifest.months;
+  let done=0;
+  prog.classList.add("show");
+  for(const mo of months){
+    if(!state.cache.has(mo.month)){
+      try{ await getMonth(mo.month); }catch(e){}
+    }
+    done++;
+    const pct=Math.round(done/months.length*100);
+    progBar.style.width=pct+"%"; progPct.textContent=pct+"%";
+    progLbl.textContent=`جارٍ تحميل كامل الأرشيف… (${done}/${months.length})`;
+  }
+  prog.classList.remove("show");
+}
+async function enterArchive(){
+  await loadAll();
+  state.archive=true;
+  markActiveMonth(null);
+  $("#archiveBtn").textContent="العودة للشهر";
+  rerender();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function exitArchive(){
+  state.archive=false;
+  $("#archiveBtn").textContent="بحث في كامل الأرشيف";
+  if(state.current) selectMonth(state.current);
+}
+$("#archiveBtn").addEventListener("click",()=>{
+  if(state.archive) exitArchive(); else enterArchive();
+});
+
+loadManifest().catch(e=>{
+  elMain.innerHTML=`<div class="notice">تعذّر تحميل الأرشيف. تأكّد من تشغيل الموقع عبر خادم (python3 -m http.server) لا عبر file://.</div>`;
+});
+</script>
+</body>
+</html>
